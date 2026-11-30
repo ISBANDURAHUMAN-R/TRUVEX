@@ -1,5 +1,4 @@
-# ◈ TRUVEX — Multimodal Misinformation Detection Platform
-
+# ◈ TRUVEX — Intelligent Misinformation Analysis
 <p align="center">
   <img src="assets/banner.png" alt="TRUVEX Banner" width="100%">
 </p>
