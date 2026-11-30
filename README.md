@@ -21,7 +21,7 @@
     <img src="https://github.com/ISBANDURAHUMAN-R/TRUVEX/actions/workflows/ci.yml/badge.svg" alt="TruVex AI CI">
   </a>
 </p>
-
+---
 ## ✴︎ About
 
 TRUVEX is an AI-powered misinformation detection and claims verification system. It decomposes complex textual and multimodal assertions into testable atomic claims, cross-examines independent authoritative evidence in real time, computes veracity ratings, and renders dynamic claim-topology graphs using NetworkX.
