@@ -1,8 +1,8 @@
+
+# ◈ TRUVEX — Multimodal Misinformation Detection Platform
 <p align="center">
   <img src="assets/banner.png" alt="TRUVEX Banner" width="100%">
 </p>
-
-# ◈ TRUVEX — Multimodal Misinformation Detection Platform
 
 [![TruVex AI CI](https://github.com/ISBANDURAHUMAN-R/TRUVEX/actions/workflows/ci.yml/badge.svg)](https://github.com/ISBANDURAHUMAN-R/TRUVEX/actions)
 [![Python Version](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://www.python.org/)
