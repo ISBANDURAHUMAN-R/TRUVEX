@@ -4,37 +4,60 @@
   <img src="assets/banner.png" alt="TRUVEX Banner" width="100%">
 </p>
 
-[![TruVex AI CI](https://github.com/ISBANDURAHUMAN-R/TRUVEX/actions/workflows/ci.yml/badge.svg)](https://github.com/ISBANDURAHUMAN-R/TRUVEX/actions)
-[![Python Version](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://www.python.org/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.109%2B-009688.svg)](https://fastapi.tiangolo.com)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+<p align="center">
+  <strong>AI-Powered Multimodal Misinformation Detection</strong><br>
+  Analyze claims, cross-examine evidence, and evaluate information credibility.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.11%2B-blue.svg" alt="Python">
+  <img src="https://img.shields.io/badge/FastAPI-0.109%2B-009688.svg" alt="FastAPI">
+  <img src="https://img.shields.io/badge/Frontend-React%2018-61DAFB.svg" alt="React">
+  <img src="https://img.shields.io/badge/Database-SQLite-003B57.svg" alt="SQLite">
+  <img src="https://img.shields.io/badge/Testing-pytest-blue.svg" alt="pytest">
+</p>
+
+<p align="center">
+  <a href="https://github.com/ISBANDURAHUMAN-R/TRUVEX/actions">
+    <img src="https://github.com/ISBANDURAHUMAN-R/TRUVEX/actions/workflows/ci.yml/badge.svg" alt="TruVex AI CI">
+  </a>
+</p>
 
 ## ✴︎ About
 
-TRUVEX is an AI-powered misinformation detection and claims verification system. It decomposes complex textual and multimodal assertions into testable atomic claims, cross-examines independent authoritative evidence in real time, computes objective veracity ratings, and renders dynamic claim-topology graphs via NetworkX.
+TRUVEX is an AI-powered misinformation detection and claims verification system. It decomposes complex textual and multimodal assertions into testable atomic claims, cross-examines independent authoritative evidence in real time, computes veracity ratings, and renders dynamic claim-topology graphs using NetworkX.
 
 ## ❖ Key Features
 
-- **Atomic Claim Extraction**: Deconstructs paragraphs into independent testable assertions using entity parsing and dependency bounds.
-- **Cross-Source Evidence Retrieval**: Queries trusted domain knowledge bases and authoritative indices to extract contradictory or corroborating evidence.
-- **Topological Claim Graphs**: Builds directed claim-evidence trees using NetworkX to map propagation paths and logical contradictions.
-- **Veracity & Risk Quantification**: Generates calibrated confidence scores (0.0 to 1.0) and automated risk ratings (Verified, Disputed, Unsubstantiated, Fabricated).
-- **Interactive Intelligence Dashboard**: React 18, Tailwind CSS, and HTML5 Canvas interface with real-time telemetry meters and history persistence.
-- **Enterprise OpenAPI Backend**: Low-latency FastAPI REST API with automated interactive Swagger documentation and parameterized SQLite storage.
-- **Automated Test Automation**: Complete automated test suite covering live analysis, status reporting, and edge-case handling.
+- **Atomic Claim Extraction:** Deconstructs paragraphs into independent, testable assertions using entity parsing and dependency bounds.
+- **Cross-Source Evidence Retrieval:** Queries trusted domain knowledge bases and authoritative indices to extract contradictory or corroborating evidence.
+- **Topological Claim Graphs:** Builds directed claim-evidence trees using NetworkX to map propagation paths and logical contradictions.
+- **Veracity & Risk Quantification:** Generates confidence scores from 0.0 to 1.0 and automated risk classifications: Verified, Disputed, Unsubstantiated, and Fabricated.
+- **Interactive Intelligence Dashboard:** React 18, Tailwind CSS, and HTML5 Canvas interface with real-time telemetry meters and history persistence.
+- **Enterprise OpenAPI Backend:** FastAPI REST API with interactive Swagger documentation and parameterized SQLite storage.
+- **Automated Testing:** Test suite covering live analysis, status reporting, and edge-case handling.
 
 ## ➴ System Architecture
 
 ```mermaid
 flowchart TD
-    Input["&nbsp; Input: Text / Article / &nbsp;<br/>&nbsp; Claim Assertion &nbsp;"] --> CE["&nbsp; Claim Extractor &amp; &nbsp;<br/>&nbsp; Entity Parser &nbsp;"]
-    CE --> MSR["&nbsp; Multi-Source Evidence &nbsp;<br/>&nbsp; Retrieval Engine &nbsp;"]
-    MSR -->|"&nbsp; Authoritative Cross-Exam &nbsp;"| VS["&nbsp; Veracity Scorer &amp; &nbsp;<br/>&nbsp; Contradiction Analyzer &nbsp;"]
-    MSR -->|"&nbsp; Domain Trust &amp; &nbsp;<br/>&nbsp; Reputation Database &nbsp;"| CS["&nbsp; Credibility Scoring &nbsp;<br/>&nbsp; Engine &nbsp;"]
-    VS --> GS["&nbsp; Graph Service &nbsp;<br/>&nbsp; (NetworkX Topology) &nbsp;"]
-    CS --> GS
-    GS --> API["&nbsp; FastAPI Endpoints &nbsp;<br/>&nbsp; (OpenAPI / Swagger) &nbsp;"]
-    API --> UI["&nbsp; React &amp; Tailwind &nbsp;<br/>&nbsp; Intelligence Dashboard &nbsp;"]
+    A["Input: Text / Article / Claim Assertion"]
+    B["Claim Extractor & Entity Parser"]
+    C["Multi-Source Evidence Retrieval Engine"]
+    D["Veracity Scorer & Contradiction Analyzer"]
+    E["Credibility Scoring Engine"]
+    F["Graph Service - NetworkX Topology"]
+    G["FastAPI Endpoints - OpenAPI / Swagger"]
+    H["React & Tailwind Intelligence Dashboard"]
+
+    A --> B
+    B --> C
+    C -->|"Authoritative Cross-Examination"| D
+    C -->|"Domain Trust & Reputation Data"| E
+    D --> F
+    E --> F
+    F --> G
+    G --> H
 ```
 
 ## ➵ Quick Start
@@ -60,16 +83,19 @@ print(f"Evidence Sources: {len(data['evidence'])}")
 
 ```bash
 curl -X POST "http://localhost:8000/api/analyze" \
-    -H "Content-Type: application/json" \
-    -d '{"text": "Sample assertion for veracity verification"}'
+  -H "Content-Type: application/json" \
+  -d '{"text": "Sample assertion for veracity verification"}'
 ```
 
 ## ⌘ REST API
 
 TRUVEX provides a FastAPI REST API for claim analysis.
 
-- **Analysis Endpoint:** `POST /api/analyze`
-- **Interactive API Documentation:** `http://localhost:8000/docs`
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/analyze` | Analyze a claim and retrieve verification results |
+
+**Interactive API Documentation:** `http://localhost:8000/docs`
 
 Interactive API documentation and schema exploration are accessible after starting the server.
 
@@ -93,28 +119,33 @@ Interactive API documentation and schema exploration are accessible after starti
 ## ▲ Installation
 
 ```bash
-# 1. Setup Virtual Environment & Install Dependencies
+# 1. Create a virtual environment
 python -m venv .venv
 
 # Activate environment
 # Windows:
 .venv\Scripts\activate
+
 # Linux / macOS:
 source .venv/bin/activate
 
+# 2. Install dependencies
 pip install -r requirements.txt
 
-# 2. Launch Unified Server (Frontend + Backend on Port 8000)
+# 3. Launch the unified server
 python run.py
 
-# 3. Run Automated Pytest Suite
+# 4. Run automated tests
 pytest tests
 ```
 
-Access the intelligence dashboard in your browser at `http://localhost:8000`.
+After starting the server, access the intelligence dashboard at:
+
+`http://localhost:8000`
 
 ## ※ Developer
 
-**ISBANDU RAHUMAN R**
+**Created, Developed & Owned by Isbandu Rahuman R**
 
 GitHub: [ISBANDURAHUMAN-R](https://github.com/ISBANDURAHUMAN-R)
+
