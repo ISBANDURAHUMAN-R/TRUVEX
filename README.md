@@ -21,7 +21,7 @@
     <img src="https://github.com/ISBANDURAHUMAN-R/TRUVEX/actions/workflows/ci.yml/badge.svg" alt="TruVex AI CI">
   </a>
 </p>
-
+---
 
 ## ✴︎ About
 
