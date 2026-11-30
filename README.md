@@ -148,3 +148,5 @@ After starting the server, access the intelligence dashboard at:
 
 GitHub: [ISBANDURAHUMAN-R](https://github.com/ISBANDURAHUMAN-R)
 
+TRUVEX is an independently developed AI-powered fact verification platform.
+
